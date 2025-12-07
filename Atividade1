@@ -1,0 +1,81 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner entrada = new Scanner(System.in);
+
+        System.out.println("====================================");
+        System.out.println("   BEM-VINDO AO SISTEMA ESCOLAR ❤");
+        System.out.println("====================================");
+        System.out.println("Vamos calcular suas médias de forma simples e amigável!");
+        System.out.println();
+
+        // Nome do aluno
+        System.out.print("Antes de começarmos, digite o nome do aluno: ");
+        String nome = entrada.nextLine();
+
+        double[] notas = new double[8];
+
+        System.out.println("\nPerfeito, " + nome + "!");
+        System.out.println("Agora preciso que você informe as notas dos 4 bimestres.");
+        System.out.println("Lembrando: cada bimestre possui 2 notas.");
+        System.out.println();
+
+        // Entrada de notas
+        for (int i = 0; i < 8; i++) {
+            System.out.print("Informe a nota " + (i + 1) + ": ");
+            notas[i] = entrada.nextDouble();
+        }
+
+        // Médias bimestrais
+        double media1 = (notas[0] + notas[1]) / 2;
+        double media2 = (notas[2] + notas[3]) / 2;
+        double media3 = (notas[4] + notas[5]) / 2;
+        double media4 = (notas[6] + notas[7]) / 2;
+
+        // Médias semestrais
+        double sem1 = (media1 + media2) / 2;
+        double sem2 = (media3 + media4) / 2;
+
+        // Média final
+        double finalMedia = (sem1 + sem2) / 2;
+
+        // Exibição dos resultados
+        System.out.println("\n====================================");
+        System.out.println("              RESULTADO");
+        System.out.println("====================================");
+        System.out.println("Aluno: " + nome);
+        System.out.printf("1º Bimestre: %.2f%n", media1);
+        System.out.printf("2º Bimestre: %.2f%n", media2);
+        System.out.printf("3º Bimestre: %.2f%n", media3);
+        System.out.printf("4º Bimestre: %.2f%n", media4);
+
+        System.out.println("------------------------------------");
+        System.out.printf("Média do 1º Semestre: %.2f%n", sem1);
+        System.out.printf("Média do 2º Semestre: %.2f%n", sem2);
+        System.out.println("------------------------------------");
+        System.out.printf("MÉDIA FINAL DO ANO: %.2f%n", finalMedia);
+
+        // Situação
+        System.out.print("\nSituação do aluno: ");
+
+        if (finalMedia >= 7) {
+            System.out.println("APROVADO! 🎉");
+            System.out.println("Excelente desempenho! Continue assim!");
+        } else if (finalMedia >= 5) {
+            System.out.println("EM RECUPERAÇÃO. 📘");
+            System.out.println("Quase lá! Com um pouco mais de dedicação, você consegue!");
+        } else {
+            System.out.println("REPROVADO. ❌");
+            System.out.println("Não desanime! Todo mundo tem momentos difíceis.");
+            System.out.println("Com esforço e foco, você pode melhorar no próximo ano.");
+        }
+
+        System.out.println("\n====================================");
+        System.out.println("Obrigado por usar o Sistema Escolar! 😊");
+        System.out.println("Tenha um excelente dia!");
+        
+        entrada.close();
+    }
+}
